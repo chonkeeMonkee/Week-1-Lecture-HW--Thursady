@@ -7,4 +7,6 @@ module halfadder(
 
 // Put your implementation of a halfadder goes here
 
+        assign s = (a ^ b);
+        assign c = (a & b); 
 endmodule

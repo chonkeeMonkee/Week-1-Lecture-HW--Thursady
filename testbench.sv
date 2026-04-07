@@ -14,12 +14,24 @@ integer tests_failed;
 
 // Instantiate the unit under test
 
+halfadder UUT
+(
+    .a(A), 
+    .b(B),
+    .s(S),
+    .c(C)
+); 
+
 initial begin
     // Set up output to VCDD file
     $dumpfile("tb.vcd");
     $dumpvars(0, testbench);
 
     // Initialize testbench variables
+    A = 1'b0;
+    B = 1'b0;
+    pass = 1'b1; 
+    tests_failed = 0; 
 end
 
 // Write Test Stimulus
@@ -35,18 +47,30 @@ endtask
 task test_01();
     begin
         // Put your test for A = 0, and B = 1
+        A = 0; 
+        B = 1; 
+        #5;
+        pass &= S == 1 & C == 0; 
     end
 endtask
 
 task test_10();
     begin
-        // Put your test for A = 0, and B = 1
+        // Put your test for A = 1, and B = 0
+        A = 1; 
+        B = 0; 
+        #5;
+        pass &= S == 1 & C == 0; 
     end
 endtask
 
 task test_11 ();
     begin
-        // Put your test for A = 0, and B = 1
+        // Put your test for A = 1, and B = 1
+        A = 1; 
+        B = 1; 
+        #5;
+        pass &= S == 0 & C == 1; 
     end
 endtask
 
